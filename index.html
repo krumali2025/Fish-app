@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSiam - จำหน่ายปลาสวยงามเกรดพรีเมียม</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Prompt for Thai) -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+        }
+        .shimmer {
+            background: linear-gradient(to right, #eff6ff 0%, #dbeafe 50%, #eff6ff 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -100% 0; }
+            100% { background-position: 100% 0; }
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                        secondary: '#f59e0b' // Gold for goldfish accent
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-blue-500 to-cyan-400 rounded-full flex items-center justify-center text-white shadow-lg">
+                        <i data-lucide="fish" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-brand-900 tracking-tight">Aqua<span class="text-brand-500">Siam</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-600 hover:text-brand-600 font-medium transition">หน้าแรก</a>
+                    <a href="#categories" class="text-gray-600 hover:text-brand-600 font-medium transition">สายพันธุ์</a>
+                    <a href="#products" class="text-gray-600 hover:text-brand-600 font-medium transition">สินค้าแนะนำ</a>
+                    <a href="#about" class="text-gray-600 hover:text-brand-600 font-medium transition">เกี่ยวกับเรา</a>
+                    
+                    <!-- Cart Button -->
+                    <button class="relative p-2 text-gray-600 hover:text-brand-600 transition group" onclick="toggleCart()">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full opacity-0 transition-opacity duration-300">0</span>
+                    </button>
+                    
+                    <button class="bg-brand-600 text-white px-6 py-2.5 rounded-full font-medium hover:bg-brand-700 hover:shadow-lg transition transform hover:-translate-y-0.5">
+                        เข้าสู่ระบบ
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 hover:text-brand-600 focus:outline-none">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50">หน้าแรก</a>
+                <a href="#categories" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50">สายพันธุ์</a>
+                <a href="#products" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50">สินค้าแนะนำ</a>
+                <a href="#" class="block px-3 py-3 rounded-md text-base font-medium text-brand-600 bg-brand-50 mt-4">เข้าสู่ระบบ / สมัครสมาชิก</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 z-0 opacity-10">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0ea5e9" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 text-center lg:text-left space-y-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-brand-600 font-semibold text-sm tracking-wide mb-2">🎉 เปิดฤดูกาลใหม่ ปลาสวยงามเกรด A</span>
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">
+                        เพิ่มชีวิตชีวาให้บ้านคุณ <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-500">ด้วยโลกใต้น้ำที่งดงาม</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0">
+                        เราคัดสรรปลาสวยงามสายพันธุ์ดี แข็งแรง สีสันสดใส พร้อมอุปกรณ์ตู้ปลาครบวงจร ส่งตรงถึงหน้าบ้านคุณด้วยระบบขนส่งพิเศษสำหรับสิ่งมีชีวิต
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                        <a href="#products" class="px-8 py-4 bg-brand-600 text-white rounded-full font-bold shadow-lg hover:bg-brand-700 hover:shadow-brand-500/30 transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            ช้อปเลย
+                        </a>
+                        <a href="#about" class="px-8 py-4 bg-white text-gray-700 border-2 border-gray-200 rounded-full font-bold hover:border-brand-600 hover:text-brand-600 transition flex items-center justify-center gap-2">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            ดูวิดีโอแนะนำ
+                        </a>
+                    </div>
+                    <div class="pt-8 flex items-center justify-center lg:justify-start gap-8 text-gray-500 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i> รับประกันสินค้า
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i> ส่งด่วนทั่วไทย
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl transform rotate-1 hover:rotate-0 transition duration-500">
+                        <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?q=80&w=800&auto=format&fit=crop" alt="Fighting Fish" class="w-full h-auto object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-8">
+                            <p class="text-white font-bold text-xl">Siamese Fighting Fish</p>
+                            <p class="text-gray-300 text-sm">Best Seller</p>
+                        </div>
+                    </div>
+                    <!-- Decor elements -->
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-yellow-400 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+                    <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-600 rounded-full blur-3xl opacity-30"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">เลือกชมตามสายพันธุ์</h2>
+                <div class="w-20 h-1 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Category 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl aspect-square mb-4 shadow-md group-hover:shadow-xl transition">
+                        <img src="https://images.unsplash.com/photo-1534575180408-b7d7c0136ee8?q=80&w=400&auto=format&fit=crop" alt="Betta" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition"></div>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-gray-800 group-hover:text-brand-600">ปลากัด</h3>
+                    <p class="text-sm text-center text-gray-500">120+ รายการ</p>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl aspect-square mb-4 shadow-md group-hover:shadow-xl transition">
+                        <img src="https://images.unsplash.com/photo-1504472477166-1447cbb0f7d9?q=80&w=400&auto=format&fit=crop" alt="Goldfish" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-gray-800 group-hover:text-brand-600">ปลาทอง</h3>
+                    <p class="text-sm text-center text-gray-500">85 รายการ</p>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl aspect-square mb-4 shadow-md group-hover:shadow-xl transition">
+                        <img src="https://images.unsplash.com/photo-1544552866-d3ed42536cfd?q=80&w=400&auto=format&fit=crop" alt="Guppy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-gray-800 group-hover:text-brand-600">ปลาหางนกยูง</h3>
+                    <p class="text-sm text-center text-gray-500">200+ รายการ</p>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl aspect-square mb-4 shadow-md group-hover:shadow-xl transition">
+                        <img src="https://images.unsplash.com/photo-1516683037151-9a94db158d2c?q=80&w=400&auto=format&fit=crop" alt="Koi" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-gray-800 group-hover:text-brand-600">ปลาคาร์ฟ</h3>
+                    <p class="text-sm text-center text-gray-500">50 รายการ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-20 bg-brand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">สินค้าขายดีประจำสัปดาห์</h2>
+                    <p class="text-gray-600">คัดพิเศษ เกรดประกวด แข็งแรงทุกตัว</p>
+                </div>
+                <a href="#" class="hidden md:flex items-center text-brand-600 font-semibold hover:text-brand-700 mt-4 md:mt-0">
+                    ดูสินค้าทั้งหมด <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group flex flex-col h-full">
+                    <div class="relative pt-[75%] bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?q=80&w=600&auto=format&fit=crop" alt="Halfmoon Betta" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">HOT</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="mb-2 text-xs text-brand-500 font-semibold uppercase tracking-wider">ปลากัด</div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">ฮาล์ฟมูน สีน้ำเงินเข้ม</h3>
+                        <p class="text-gray-500 text-sm line-clamp-2 mb-4">หางกางสวย 180 องศา สุขภาพแข็งแรง พร้อมผสมพันธุ์</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-xl font-bold text-gray-900">฿150</span>
+                            <button onclick="addToCart('ฮาล์ฟมูน สีน้ำเงินเข้ม', 150)" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-brand-600 hover:text-white transition">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group flex flex-col h-full">
+                    <div class="relative pt-[75%] bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596489392224-811c7987a021?q=80&w=600&auto=format&fit=crop" alt="Oranda Goldfish" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="mb-2 text-xs text-brand-500 font-semibold uppercase tracking-wider">ปลาทอง</div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">ฮอลันดายักษ์ เกรด A</h3>
+                        <p class="text-gray-500 text-sm line-clamp-2 mb-4">วุ้นสวย ทรงกลม อ้วนท้วน กินเก่ง</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-xl font-bold text-gray-900">฿350</span>
+                            <button onclick="addToCart('ฮอลันดายักษ์ เกรด A', 350)" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-brand-600 hover:text-white transition">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group flex flex-col h-full">
+                    <div class="relative pt-[75%] bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1627582530182-3d893f637f57?q=80&w=600&auto=format&fit=crop" alt="Guppy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-secondary text-white text-xs font-bold px-2 py-1 rounded">SALE</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="mb-2 text-xs text-brand-500 font-semibold uppercase tracking-wider">ปลาหางนกยูง</div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">ฟูลเรด ตาแดง (คู่)</h3>
+                        <p class="text-gray-500 text-sm line-clamp-2 mb-4">สีแดงสดทั้งตัว สายเลือดนิ่ง เหมาะสำหรับทำสายพันธุ์</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <div>
+                                <span class="text-xs text-gray-400 line-through">฿200</span>
+                                <span class="text-xl font-bold text-red-600">฿150</span>
+                            </div>
+                            <button onclick="addToCart('ฟูลเรด ตาแดง (คู่)', 150)" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-brand-600 hover:text-white transition">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group flex flex-col h-full">
+                    <div class="relative pt-[75%] bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1628178652391-7f8e8749e917?q=80&w=600&auto=format&fit=crop" alt="Tank Set" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="mb-2 text-xs text-brand-500 font-semibold uppercase tracking-wider">อุปกรณ์</div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">ชุดตู้ปลา Nano ครบเซ็ต</h3>
+                        <p class="text-gray-500 text-sm line-clamp-2 mb-4">พร้อมไฟ LED และระบบกรอง เหมาะสำหรับมือใหม่</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-xl font-bold text-gray-900">฿890</span>
+                            <button onclick="addToCart('ชุดตู้ปลา Nano ครบเซ็ต', 890)" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-brand-600 hover:text-white transition">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center md:hidden">
+                <a href="#" class="inline-flex items-center text-brand-600 font-semibold hover:text-brand-700">
+                    ดูสินค้าทั้งหมด <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-brand-900 rounded-3xl p-8 md:p-16 text-white relative overflow-hidden">
+                <!-- Background Decoration -->
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-brand-500 rounded-full opacity-20 blur-3xl"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10 text-center md:text-left">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 bg-brand-700 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">รับประกันสุขภาพ</h3>
+                        <p class="text-brand-100">ปลาทุกตัวผ่านการพักน้ำและกักโรค ก่อนส่งถึงมือคุณ มั่นใจได้ในความแข็งแรง</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 bg-brand-700 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
+                            <i data-lucide="truck" class="w-8 h-8 text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">แพ็คเกจปลอดภัย</h3>
+                        <p class="text-brand-100">เทคนิคการแพ็คปลามาตรฐานส่งออก อัดออกซิเจนแน่น พร้อมถุงเก็บความเย็น</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 bg-brand-700 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
+                            <i data-lucide="message-circle-question" class="w-8 h-8 text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">ปรึกษาฟรี</h3>
+                        <p class="text-brand-100">ทีมงานผู้เชี่ยวชาญพร้อมให้คำแนะนำการเลี้ยง และการดูแลรักษาโรค ตลอด 24 ชม.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <i data-lucide="mail" class="w-12 h-12 text-brand-500 mx-auto mb-4"></i>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">ไม่พลาดข่าวสารและโปรโมชั่น</h2>
+            <p class="text-gray-600 mb-8">สมัครสมาชิกรับข่าวสารวันนี้ รับส่วนลดทันที 10% สำหรับการสั่งซื้อครั้งแรก</p>
+            <form class="flex flex-col sm:flex-row gap-3 justify-center">
+                <input type="email" placeholder="กรอกอีเมลของคุณ" class="px-6 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-500 w-full sm:w-80">
+                <button type="button" class="px-8 py-3 bg-brand-600 text-white rounded-full font-bold hover:bg-brand-700 transition shadow-md">สมัครรับข่าวสาร</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-brand-500 rounded-full flex items-center justify-center">
+                            <i data-lucide="fish" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-xl">AquaSiam</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        ศูนย์รวมปลาสวยงามครบวงจร บริการด้วยใจ ใส่ใจทุกขั้นตอน เพื่อความสุขของผู้เลี้ยงปลาทุกคน
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">เมนูหลัก</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-brand-400 transition">หน้าแรก</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition">สินค้าทั้งหมด</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition">ประมูลปลา</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition">บทความความรู้</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">ช่วยเหลือ</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-brand-400 transition">วิธีการสั่งซื้อ</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition">การจัดส่งสินค้า</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition">นโยบายการรับประกัน</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition">ติดต่อเรา</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">ติดต่อเรา</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-brand-500 flex-shrink-0"></i>
+                            <span>123 ตลาดปลาจตุจักร, กรุงเทพมหานคร 10900</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-brand-500 flex-shrink-0"></i>
+                            <span>02-123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-brand-500 flex-shrink-0"></i>
+                            <span>hello@aquasiam.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2023 AquaSiam. สงวนลิขสิทธิ์.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.add('bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('bg-white/95');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Cart Logic
+        let cartCount = 0;
+        const cartCountEl = document.getElementById('cart-count');
+
+        function addToCart(productName, price) {
+            cartCount++;
+            cartCountEl.innerText = cartCount;
+            cartCountEl.classList.remove('opacity-0');
+            
+            // Trigger animation
+            cartCountEl.classList.add('scale-125');
+            setTimeout(() => cartCountEl.classList.remove('scale-125'), 200);
+
+            showToast(productName);
+        }
+
+        function toggleCart() {
+            if (cartCount === 0) {
+                alert('ตะกร้าสินค้าว่างเปล่า');
+            } else {
+                alert(`มีสินค้า ${cartCount} รายการในตะกร้า\n(ฟังก์ชันนี้เป็นเพียงตัวอย่าง)`);
+            }
+        }
+
+        // Toast Notification System
+        function showToast(productName) {
+            const container = document.getElementById('toast-container');
+            
+            const toast = document.createElement('div');
+            toast.className = 'bg-white border-l-4 border-brand-500 shadow-xl rounded-md p-4 flex items-center gap-3 transform translate-x-full transition-all duration-300 pointer-events-auto min-w-[300px]';
+            
+            toast.innerHTML = `
+                <div class="text-green-500 bg-green-100 rounded-full p-1">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 text-sm">เพิ่มลงตะกร้าแล้ว</h4>
+                    <p class="text-gray-500 text-xs">${productName}</p>
+                </div>
+            `;
+
+            container.appendChild(toast);
+
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full');
+            }, 10);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
